@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi Principessa</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #fff0f3 0%, #ffccd5 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+        .container {
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 15px 35px rgba(255, 77, 109, 0.1);
+            z-index: 10;
+        }
+        h1 { color: #ff4d6d; font-size: 2.8em; margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.05); }
+        .principessa { font-style: italic; color: #c9184a; }
+        .flower-main { font-size: 80px; margin-bottom: 10px; display: block; }
+        .heart-rain { position: absolute; top: -10%; user-select: none; pointer-events: none; animation: fall linear infinite; }
+        @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <span class="flower-main">🌸</span>
+        <h1>¿Quieres ser mi Valentine, <br><span class="principessa">Principessa</span>?</h1>
+        <p style="color: #ff758f; font-weight: bold;">Toca la pantalla...</p>
+    </div>
+
+    <script>
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-rain');
+            heart.innerHTML = ['❤️','💖','🌸','🌷'][Math.floor(Math.random() * 4)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }
+        setInterval(createHeart, 250);
+        document.body.addEventListener('click', () => {
+            alert("¡Eres la mejor! Nos vemos el 14 ❤️");
+        });
+    </script>
+</body>
+</html>
